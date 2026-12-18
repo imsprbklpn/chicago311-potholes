@@ -1,0 +1,78 @@
+{
+  "fig01_missing": {
+    "notebook": "01_ingest_profile.ipynb",
+    "code_cell": 5
+  },
+  "fig02_volume": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 10
+  },
+  "fig03_distribution": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 11
+  },
+  "fig04_ecdf_dup": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 12
+  },
+  "fig05_box": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 13
+  },
+  "fig06_wards": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 14
+  },
+  "fig07_map": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 15
+  },
+  "fig08_heatmap": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 16
+  },
+  "fig09_volume_scatter": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 17
+  },
+  "fig10_corr": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 18
+  },
+  "fig11_flow": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 22
+  },
+  "fig12_season": {
+    "notebook": "03_transform_eda.ipynb",
+    "code_cell": 22
+  },
+  "fig11_qq": {
+    "notebook": "04_inference_tests.ipynb",
+    "code_cell": 3
+  },
+  "fig12_bootstrap": {
+    "notebook": "04_inference_tests.ipynb",
+    "code_cell": 4
+  },
+  "fig15_roc_pr": {
+    "notebook": "05_models.ipynb",
+    "code_cell": 7
+  },
+  "fig16_confusion": {
+    "notebook": "05_models.ipynb",
+    "code_cell": 7
+  },
+  "fig17_importance": {
+    "notebook": "05_models.ipynb",
+    "code_cell": 7
+  },
+  "fig18_residuals": {
+    "notebook": "05_models.ipynb",
+    "code_cell": 8
+  },
+  "fig19_models": {
+    "notebook": "05_models.ipynb",
+    "code_cell": 9
+  }
+}

@@ -1,0 +1,539 @@
+{
+ "profile": {
+  "n_rows": 560478,
+  "n_cols": 19,
+  "n_unique_sr": 559091,
+  "n_dup_sr_rows": 1387,
+  "n_full_dup_rows": 2,
+  "creation_min": "2009-01-12",
+  "creation_max": "2018-12-18",
+  "completion_min": "2011-01-03",
+  "completion_max": "2018-12-31",
+  "n_open_no_completion": 7348,
+  "n_completion_before_creation": 0,
+  "n_zero_longitude": 6,
+  "max_potholes_filled": 320.0,
+  "pct_missing": {
+   "CREATION DATE": 0.0,
+   "STATUS": 0.0,
+   "COMPLETION DATE": 1.31,
+   "SERVICE REQUEST NUMBER": 0.0,
+   "TYPE OF SERVICE REQUEST": 0.0,
+   "CURRENT ACTIVITY": 29.77,
+   "MOST RECENT ACTION": 30.06,
+   "NUMBER OF POTHOLES FILLED ON BLOCK": 28.79,
+   "STREET ADDRESS": 0.0,
+   "ZIP": 0.41,
+   "X COORDINATE": 0.08,
+   "Y COORDINATE": 0.08,
+   "Ward": 0.06,
+   "Police District": 0.06,
+   "Community Area": 0.06,
+   "SSA": 84.37,
+   "LATITUDE": 0.16,
+   "LONGITUDE": 0.16,
+   "LOCATION": 0.16
+  },
+  "sha256_note": "See data/raw/export.csv.sha256"
+ },
+ "cleaning": {
+  "before": {
+   "rows": 560478,
+   "cols": 19,
+   "unique_keys": 559091,
+   "pct_missing_completion_date": 1.31,
+   "pct_missing_latitude": 0.16,
+   "pct_missing_ward": 0.06,
+   "pct_missing_current_activity": 29.77
+  },
+  "after": {
+   "rows": 559091,
+   "cols": 23,
+   "unique_keys": 559091,
+   "pct_missing_completion_date": 1.31,
+   "pct_missing_latitude": 0.16,
+   "pct_missing_ward": 0.34,
+   "pct_missing_current_activity": 29.74
+  },
+  "dup_sr_rows_involved": 2749,
+  "rows_removed_dup_sr": 1387,
+  "rows_type_relabeled": 235824,
+  "rows_bad_coords": 6,
+  "rows_open": 7347,
+  "n_status_completed_without_date": 0,
+  "zero_ward": 1559,
+  "zero_community_area": 1561,
+  "zero_police_district": 1562,
+  "iqr_upper_raw_days": 73.5,
+  "pct_flag_raw": 11.66,
+  "iqr_upper_log_days": 1890.7303917313366,
+  "pct_flag_log": 0.0,
+  "pct_flag_n_filled": 7.82,
+  "rows_in_window": 539458,
+  "rows_in_window_closed": 538558,
+  "rows_out_of_window": 19633,
+  "first_n": 538558,
+  "first_mean": 31.360100490569263,
+  "first_slow": 0.2462427445140542
+ },
+ "eda": {
+  "t_apply": 0.4392665489999956,
+  "t_vec": 0.005026445999988027,
+  "n_window_closed": 538558,
+  "median_days": 8.0,
+  "mean_days": 31.418961374633746,
+  "p90_days": 84.0,
+  "p95_days": 140.0,
+  "std_days": 64.22659813511979,
+  "skew_days": 3.9274780029936323,
+  "share_slow": 0.246742226464002,
+  "share_dup": 0.29213937960256836,
+  "median_dup": 15.0,
+  "median_nodup": 6.0,
+  "spearman_daily_volume": -0.07061222469572441,
+  "by_year": {
+   "2011": {
+    "n": 80158,
+    "median_days": 5.0,
+    "mean_days": 12.118,
+    "p90": 34.0,
+    "share_slow": 0.116
+   },
+   "2012": {
+    "n": 43237,
+    "median_days": 3.0,
+    "mean_days": 7.277,
+    "p90": 18.0,
+    "share_slow": 0.043
+   },
+   "2013": {
+    "n": 69568,
+    "median_days": 6.0,
+    "mean_days": 21.865,
+    "p90": 62.0,
+    "share_slow": 0.192
+   },
+   "2014": {
+    "n": 132145,
+    "median_days": 25.0,
+    "mean_days": 61.113,
+    "p90": 153.0,
+    "share_slow": 0.453
+   },
+   "2015": {
+    "n": 59676,
+    "median_days": 5.0,
+    "mean_days": 21.546,
+    "p90": 71.0,
+    "share_slow": 0.21
+   },
+   "2016": {
+    "n": 51423,
+    "median_days": 9.0,
+    "mean_days": 40.047,
+    "p90": 92.0,
+    "share_slow": 0.288
+   },
+   "2017": {
+    "n": 61765,
+    "median_days": 9.0,
+    "mean_days": 34.76,
+    "p90": 116.0,
+    "share_slow": 0.274
+   },
+   "2018": {
+    "n": 40586,
+    "median_days": 5.0,
+    "mean_days": 13.454,
+    "p90": 32.0,
+    "share_slow": 0.105
+   }
+  },
+  "median_by_season": {
+   "Autumn": 14.0,
+   "Spring": 8.0,
+   "Summer": 21.0,
+   "Winter": 3.0
+  },
+  "share_slow_by_season": {
+   "Autumn": 0.31574444848926103,
+   "Spring": 0.25431772890955495,
+   "Summer": 0.4094962575194012,
+   "Winter": 0.08742435353542276
+  },
+  "ward_fastest": {
+   "ward": 11.0,
+   "ward_median_days": 1.0
+  },
+  "ward_slowest": {
+   "ward": 35.0,
+   "ward_median_days": 16.0
+  },
+  "speed_band_share": {
+   "0–1 days": 0.2606738735660783,
+   "2–7 days": 0.23437587037979196,
+   "8–30 days": 0.25820802959012773,
+   "31–90 days": 0.15613917163982338,
+   ">90 days": 0.09060305482417864
+  },
+  "corr_days_volume": 0.03414183807623888,
+  "corr_days_year": 0.07860829002372938,
+  "corr_days_lat": 0.1736072503670718,
+  "corr_days_nfilled": -0.20526910143574306,
+  "actions": {
+   "Pothole Patched": {
+    "n": 309405,
+    "median": 5.0,
+    "slow": 0.16491006932661076
+   },
+   "No record": {
+    "n": 157139,
+    "median": 15.0,
+    "slow": 0.36874359643373067
+   },
+   "No Potholes Found": {
+    "n": 26806,
+    "median": 16.0,
+    "slow": 0.36141162426322465
+   },
+   "Completed Upon Arrival": {
+    "n": 19874,
+    "median": 16.0,
+    "slow": 0.3540807084633189
+   },
+   "No Problem Found": {
+    "n": 6175,
+    "median": 8.0,
+    "slow": 0.15562753036437246
+   },
+   "Street Resurfaced": {
+    "n": 4950,
+    "median": 37.0,
+    "slow": 0.5486868686868687
+   },
+   "CDOT Pavement Cave-In Survey Transfer Outcome": {
+    "n": 4307,
+    "median": 5.0,
+    "slow": 0.1574181564894358
+   },
+   "WM Sewer Cave In Inspection Transfer Outcome": {
+    "n": 2882,
+    "median": 10.0,
+    "slow": 0.20541290770298404
+   },
+   "CDOT Alley Pot Hole Transfer Outcome": {
+    "n": 1794,
+    "median": 31.0,
+    "slow": 0.5005574136008919
+   },
+   "Completed": {
+    "n": 1006,
+    "median": 6.0,
+    "slow": 0.08846918489065607
+   }
+  },
+  "quantiles": {
+   "count": 538558.0,
+   "mean": 31.42,
+   "std": 64.23,
+   "min": 0.0,
+   "5%": 0.0,
+   "25%": 1.0,
+   "50%": 8.0,
+   "75%": 30.0,
+   "90%": 84.0,
+   "95%": 140.0,
+   "99%": 383.0,
+   "max": 1194.0
+  },
+  "without2014": {
+   "Autumn": 0.2986052125709687,
+   "Spring": 0.156566744485262,
+   "Summer": 0.3638776298011967,
+   "Winter": 0.02420289313348036
+  },
+  "peak_month": "2014-05",
+  "peak_n": 30869
+ },
+ "inference": {
+  "alpha": 0.05,
+  "alpha_bonf": 0.0125,
+  "shapiro_raw_p": 2.3515619065344927e-80,
+  "shapiro_log_p": 3.5801037881361195e-37,
+  "skew_log": 0.23541828019897262,
+  "median": 8.0,
+  "median_ci_lo": 8.0,
+  "median_ci_hi": 8.0,
+  "median_small": 8.0,
+  "median_small_lo": 7.0,
+  "median_small_hi": 10.0,
+  "mean": 31.418961374633746,
+  "mean_ci_lo": 31.24742558339428,
+  "mean_ci_hi": 31.590497165873213,
+  "slow_share": 0.246742226464002,
+  "slow_ci_lo": 0.2455908074912654,
+  "slow_ci_hi": 0.2478936454367386,
+  "geo_mean": 8.309692387297945,
+  "geo_mean_lo": 8.269622813050463,
+  "geo_mean_hi": 8.34993516932451,
+  "t1": {
+   "U": 38496605784.5,
+   "p": 0.0,
+   "n_dup": 157334,
+   "n_main": 381224,
+   "cles": 0.6418294221873286,
+   "rank_biserial": 0.28365884437465727,
+   "median_dup": 15.0,
+   "median_main": 6.0,
+   "diff_median": 9.0,
+   "diff_ci_lo": 9.0,
+   "diff_ci_hi": 9.0
+  },
+  "t2": {
+   "chi2": 36922.57515237598,
+   "p": 0.0,
+   "dof": 3,
+   "cramers_v": 0.2618362369822791,
+   "min_expected": 13556.01792193227,
+   "share_slow": {
+    "Winter": 0.08742435353542276,
+    "Spring": 0.25431772890955495,
+    "Summer": 0.4094962575194012,
+    "Autumn": 0.31574444848926103
+   }
+  },
+  "t3": {
+   "H": 31488.96820827082,
+   "p": 0.0,
+   "k": 50,
+   "epsilon_sq": 0.058573495854338936
+  },
+  "t4": {
+   "t": -238.75585219756368,
+   "p": 0.0,
+   "cohen_d": -0.9770355004474485,
+   "n_winter": 145909,
+   "n_summer": 108885,
+   "geo_ratio": 0.23617816198560743,
+   "geo_ratio_lo": 0.23339659925523207,
+   "geo_ratio_hi": 0.23899287469009423,
+   "median_winter": 3.0,
+   "median_summer": 21.0
+  },
+  "sens": {
+   "n_without_tail": 475819,
+   "t1_p": 0.0,
+   "t1_cles": 0.5890855815187079,
+   "t4_p": 0.0,
+   "t4_t": -187.3048834955738,
+   "power_n10": 0.168,
+   "power_n30": 0.46,
+   "power_n200": 1.0,
+   "type1_rate_n200": 0.04
+  },
+  "cluster_days": {
+   "share": [
+    0.23477878629634885,
+    0.2587518453061377
+   ],
+   "mean": [
+    29.840447353051186,
+    33.10949726363868
+   ],
+   "summer_minus_winter": [
+    0.29591844679445023,
+    0.3472092311483638
+   ],
+   "summer_winter_ratio": [
+    3.7289473024034745,
+    4.784158494082082
+   ]
+  }
+ },
+ "models": {
+  "sizes": {
+   "train": 382010,
+   "valid": 48772,
+   "fit": 433556,
+   "test": 103251
+  },
+  "grid": [
+   {
+    "leaves": 7,
+    "AP": 0.5101829524450509,
+    "AUC": 0.7449687511381093
+   },
+   {
+    "leaves": 15,
+    "AP": 0.5159200899923977,
+    "AUC": 0.7525315320662891
+   },
+   {
+    "leaves": 31,
+    "AP": 0.5124498593750626,
+    "AUC": 0.7440727043312354
+   }
+  ],
+  "leaves": 15,
+  "cuts": {
+   "Month": 0.284315177546562,
+   "Logistic": 0.2056870531056691,
+   "Boosting": 0.03309050600401022,
+   "Majority": 0.5,
+   "Summer and autumn": 0.5
+  },
+  "classification": {
+   "Majority": {
+    "n": 103251,
+    "positive": 0.21391560372296636,
+    "cut": 0.5,
+    "accuracy": 0.7860843962770336,
+    "precision": 0.0,
+    "recall": 0.0,
+    "F1": 0.0,
+    "AUC": 0.5,
+    "AP": 0.21391560372296636,
+    "TN": 81164,
+    "FP": 0,
+    "FN": 22087,
+    "TP": 0,
+    "flagged": 0.0
+   },
+   "Summer and autumn": {
+    "n": 103251,
+    "positive": 0.21391560372296636,
+    "cut": 0.5,
+    "accuracy": 0.761910296268317,
+    "precision": 0.4544192841490139,
+    "recall": 0.5633177887445103,
+    "F1": 0.5030424323286231,
+    "AUC": 0.689635337130128,
+    "AP": 0.3493956051654838,
+    "TN": 66226,
+    "FP": 14938,
+    "FN": 9645,
+    "TP": 12442,
+    "flagged": 0.26517902974305335
+   },
+   "Month": {
+    "n": 103251,
+    "positive": 0.21391560372296636,
+    "cut": 0.284315177546562,
+    "accuracy": 0.6735140579752255,
+    "precision": 0.3877200100465619,
+    "recall": 0.908588762620546,
+    "F1": 0.5435094656447201,
+    "AUC": 0.7985125508382397,
+    "AP": 0.42874229154498716,
+    "TN": 49473,
+    "FP": 31691,
+    "FN": 2019,
+    "TP": 20068,
+    "flagged": 0.5012929656855624
+   },
+   "Logistic": {
+    "n": 103251,
+    "positive": 0.21391560372296636,
+    "cut": 0.2056870531056691,
+    "accuracy": 0.4194051389332791,
+    "precision": 0.2636290987188772,
+    "recall": 0.9559016616109023,
+    "F1": 0.4132794378162528,
+    "AUC": 0.7549511645334904,
+    "AP": 0.46098391689662954,
+    "TN": 22191,
+    "FP": 58973,
+    "FN": 974,
+    "TP": 21113,
+    "flagged": 0.7756438194303202
+   },
+   "Boosting": {
+    "n": 103251,
+    "positive": 0.21391560372296636,
+    "cut": 0.03309050600401022,
+    "accuracy": 0.4205382998711877,
+    "precision": 0.2662074604492127,
+    "recall": 0.9728799746457192,
+    "F1": 0.4180300760655993,
+    "AUC": 0.8464208067184872,
+    "AP": 0.5735328466279412,
+    "TN": 21933,
+    "FP": 59231,
+    "FN": 599,
+    "TP": 21488,
+    "flagged": 0.7817745106584925
+   }
+  },
+  "regression": {
+   "Mean": {
+    "RMSE": 1.5421014141581273,
+    "MAE": 1.2735455125436947,
+    "R2": -0.003157092492516611,
+    "MAE_days": 24.256479277595716
+   },
+   "Month": {
+    "RMSE": 1.4037351030798677,
+    "MAE": 1.1675133761426293,
+    "R2": 0.16878494992996973,
+    "MAE_days": 23.22694897228657
+   },
+   "Ridge": {
+    "RMSE": 1.4154542180083127,
+    "MAE": 1.167389961167426,
+    "R2": 0.15484817995199607,
+    "MAE_days": 23.06286011539049
+   },
+   "Boosting": {
+    "RMSE": 1.3246330126042776,
+    "MAE": 1.0878397138043099,
+    "R2": 0.2598253177745624,
+    "MAE_days": 22.302986200184503
+   }
+  },
+  "diagnostics": {
+   "n_fit": 433046,
+   "n_test": 102351,
+   "bias_log": 0.008992180935334167,
+   "residual_skew": -0.088674298859677,
+   "under90": 1.0
+  },
+  "importance": {
+   "latitude": -0.0014126846967576305,
+   "dow": -0.000513941126169278,
+   "lag7": -0.0004821808454722835,
+   "yesterday": -0.0001236866417264245,
+   "year": 0.0,
+   "lag30": 0.0003472276853224339,
+   "longitude": 0.0006700212266777713,
+   "police_district": 0.0012777079607045883,
+   "community_area": 0.02941181394779302,
+   "season": 0.07138924684997532,
+   "ward": 0.0857290459761273,
+   "month": 0.24173699941962
+  },
+  "variants": {
+   "No year": {
+    "AP": 0.5372070132589205,
+    "AUC": 0.8276727930162743
+   },
+   "No lags": {
+    "AP": 0.579160917188148,
+    "AUC": 0.8528066781697068
+   }
+  },
+  "capacity": {
+   "reviewed": 20419,
+   "found": 6613,
+   "expected_month": 4357.124571469391,
+   "all_slow": 22087,
+   "precision": 0.32386502767030706,
+   "recall": 0.29940689093131706
+  },
+  "linear": {
+   "r2": 0.21818189925652476,
+   "max_Cook": 0.0010624876527117715,
+   "share_Cook": 0.0405,
+   "max_VIF": 6.713825740770643
+  }
+ }
+}

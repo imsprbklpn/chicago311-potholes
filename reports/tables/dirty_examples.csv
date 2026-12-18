@@ -1,0 +1,7 @@
+﻿step,SERVICE REQUEST NUMBER,CREATION DATE,COMPLETION DATE,STATUS,TYPE OF SERVICE REQUEST,LONGITUDE
+Zero coordinate replaced with NaN,17-02754996,05/04/2017,05/04/2017,Completed,Pothole in Street,0.0
+Pot Hole spelling standardized to Pothole,14-00504265,04/08/2014,04/08/2014,Completed,Pot Hole in Street,-87.56180943446
+Status split into is_dup and status_base=Open,18-03388379,12/18/2018,,Open - Dup,Pothole in Street,-87.70394649292
+Extra space removed from action,12-01258531,07/14/2012,07/18/2012,Completed,Pot Hole in Street,-87.74787598468
+"Repeated ID, latest closure retained",11-00420074,03/15/2011,09/21/2011,Completed,Pot Hole in Street,-87.57386785065
+"Repeated ID, latest closure retained",11-00420074,03/15/2011,04/12/2011,Completed,Pot Hole in Street,-87.57386785065

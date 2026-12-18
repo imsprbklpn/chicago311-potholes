@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chicago 311 · Request closure times</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#132e42;background:#f2f5f7;font:16px/1.48 system-ui,Arial,sans-serif}
+header{background:#102f48;color:white;padding:28px 0 0}main,.wrap{width:min(1150px,93%);margin:auto}
+h1{font-size:clamp(25px,3.2vw,43px);margin:6px 0 4px;letter-spacing:-.03em;line-height:1.16}h2{font-size:22px;line-height:1.23;margin:0 0 12px}h3{font-size:17px;margin:16px 0 6px}p{margin:8px 0 14px}
+nav,.filters,.pair,.kpis{display:flex;gap:16px;flex-wrap:wrap}nav{margin-top:20px;gap:22px}
+button,select{cursor:pointer;color:inherit;font:inherit;border:0;background:none;padding:10px 0}
+button{font-weight:600;border-bottom:4px solid transparent}button.active{color:#9fead6;border-color:#70dbc1}
+select,.reset{background:white;border:1px solid #c6d3dd;border-radius:6px;padding:9px 14px}
+.filters{margin:20px 0;align-items:end}.reset{color:#195575;font-weight:600}
+label,small,.muted,footer{font-size:14px;color:#496277}label select{display:block;margin-top:4px;color:#132e42;font-size:16px}
+.kpis{background:white;border:1px solid #dce5ec;border-radius:10px;gap:0;margin:16px 0;padding:16px 0}.kpis>div{flex:1;padding:0 20px;border-right:1px solid #e1e9ee;min-width:142px}.kpis>div:last-child{border:0}
+b.num{display:block;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.pair>*{flex:1;min-width:0}article{background:white;padding:24px;border:1px solid #dae4eb;border-radius:10px;overflow:auto}
+section{margin:22px 0}.large{flex:1.45} .barline{display:grid;grid-template-columns:6em 1fr 5em;align-items:center;gap:10px;font-size:14px;margin:8px 0;font-variant-numeric:tabular-nums}
+.barline strong{text-align:right}.track{background:#edf2f5;border-radius:3px}.bar{min-width:0;height:14px;border-radius:3px;background:#215d83}
+.highlight{color:#ab451c}.tip{background:#e0f3ee;padding:15px 18px;border-left:4px solid #0c8269;margin:15px 0;color:#104d42}td,th{text-align:right;border-bottom:1px solid #e1e8ed;padding:10px 12px;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-size:14px;color:#465b6b}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+input{width:100%;accent-color:#007c70;margin:16px 0}footer{margin:24px auto;padding-bottom:12px}a{color:#125a80}svg{display:block;width:100%;height:auto}
+@media(max-width:720px){.pair{display:block}.pair article{margin:12px 0}.kpis>div{flex-basis:50%;margin:5px 0}.filters{gap:8px}article{padding:15px}nav{gap:10px;font-size:14px}nav button{padding:7px 0}.barline{grid-template-columns:5.7em 1fr 4.5em}h2{font-size:19px}}
+</style>
+<header><div class="wrap"><div style="color:#a0ded5;font-weight:600">Chicago 311 &nbsp; / &nbsp; Pothole requests</div><h1>How long does it take to close a request?</h1>
+<div style="color:#ccdae6;margin-top:10px">Ulpan Saparbek and Aruzhan Maratova &nbsp; · &nbsp; IT2-2310</div>
+<nav><button class="active" data-id="eda">Closure times</button><button data-id="flow">The 2014 backlog</button><button data-id="ml">Delay risk</button></nav></div></header>
+<main>
+<section id="eda">
+<div class="filters"><label>Registration year<select id="year"><option value="0">All years</option></select></label>
+<label>Season<select id="season"><option value="-1">All seasons</option><option value="0">Winter</option><option value="1">Spring</option><option value="2">Summer</option><option value="3">Autumn</option></select></label>
+<label>Report type<select id="dup"><option value="-1">All requests</option><option value="0">Original</option><option value="1">Marked as duplicate</option></select></label>
+<button class="reset" id="reset">Reset</button></div>
+<p class="muted">Closed requests registered from January 2011 through June 2018. The 2018 data cover January to June only. An inspection can lead to closure even if no repair was needed.</p>
+<div id="summary" aria-live="polite"></div>
+<div class="pair" id="charts"><article class="large"><h2>Requests that took more than 30 days</h2><p class="muted">By month of registration, on a scale from 0 to 100%</p><div id="bars"></div></article>
+<article><h2>Time to closure</h2><p class="muted">Share of closed requests in each time range</p><div id="bands"></div><div class="tip" id="insight"></div><h3>How to read the figures</h3>Half of the requests closed within the median time. The 90th percentile (P90) is the time by which 90% had closed. A few long waits can pull the mean well above the median.</article></div></section>
+<section hidden id="flow"><article><h2>The backlog passed 30,000 requests in May 2014</h2><p>The number still open at month end equals all registrations since the start of the archive minus all closures to date. The chart shows 2013–2015.</p>
+<div id="plot"></div><div style="text-align:center"><b style="color:#ae461c">Still open</b> &nbsp; <b style="color:#155880">Received</b> &nbsp; <b style="color:#00836a">Closed</b></div>
+<label for="flowdate">Select a month</label><input type="range" id="flowdate" min="0" max="35" value="16"><div id="facts" aria-live="polite"></div>
+<p class="muted">Some requests closed this month arrived earlier. The historical snapshot does not capture every reopening.</p></article></section>
+<section hidden id="ml"><article><h2>How many cases would staff need to review?</h2>
+<p>The January 2017 to June 2018 test covers 103,251 requests. It includes 900 open cases that had already passed 30 days. The filters on the Closure times tab do not apply here.</p>
+<label for="slider">Boosting threshold &nbsp;<b id="cut"></b></label><input type="range" id="slider" min="0" max="99"><button class="reset" id="restore">Restore validation threshold</button>
+<div id="results" aria-live="polite"></div>
+<p class="muted">We selected the initial threshold by F1 on January–November 2016 data. Moving the slider shows what would have happened on the test set. Choosing a new threshold calls for fresh validation data.</p></article>
+<article style="margin-top:16px"><h2>How well do the methods rank risk?</h2><div id="methods"></div><p class="muted">Average precision (AP) summarizes precision as recall rises. The table uses the original thresholds. Changing a single threshold leaves ROC-AUC and AP unchanged.</p><div class="tip" id="capacity"></div></article></section>
+<footer>Data from <a href="https://data.cityofchicago.org/d/7as2-ds3y" target="_blank" rel="noreferrer">City of Chicago, 311 Service Requests – Pot Holes Reported – Historical</a>. This dashboard works offline.</footer></main>
+<script>
+const D=/*DATA*/, el=id=>document.getElementById(id),num=x=>x.toLocaleString('en-US'),fixed=(x,k=1)=>x.toFixed(k),pct=x=>fixed(100*x)+'%';
+const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const kpis=rows=>'<div class="kpis">'+rows.map(([a,b])=>'<div><small>'+a+'</small><b class="num">'+b+'</b></div>').join('')+'</div>';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==b.dataset.id);document.querySelectorAll('nav button').forEach(k=>k.classList.toggle('active',k===b))});
+for(let i=2011;i<=2018;i++)el('year').add(new Option(i===2018?'2018 (Jan–Jun)':i,i))
+function bar(label,v){return '<div class="barline"><span>'+label+'</span><div class="track"><div class="bar" style="width:'+100*v+'%;background:'+(v>.3?'#bb5021':'#195779')+'"></div></div><strong>'+pct(v)+'</strong></div>'}
+function draw(){
+const y=+el('year').value,season=+el('season').value,dup=+el('dup').value,dist=Array(1200).fill(0),by=months.map(()=>[0,0]);let n=0,slow=0,sum=0;
+for(const [year,mo,du,f] of D.hist){if(y&&y!==year||season>=0&&season!==Math.floor(mo%12/3)||dup>=0&&du!==dup)continue;
+f.forEach((v,i)=>{dist[i]+=v;by[mo-1][0]+=v;n+=v;sum+=i*v;if(i>30){slow+=v;by[mo-1][1]+=v}})}
+el('charts').hidden=!n;el('charts').style.display=n?'':'none';
+if(!n){el('summary').innerHTML='<div class="tip">No observations for this period. Select another year or season.</div>';return}
+function rank(x){let k=0;return dist.findIndex(v=>(k+=v)>x)}
+function q(x){let p=x*(n-1),u=p%1;return rank(Math.floor(p))*(1-u)+rank(Math.ceil(p))*u}
+el('summary').innerHTML=kpis([['Closed',num(n)],['Median days',num(q(.5))],['Mean days',fixed(sum/n)],['P90 days',num(+q(.9).toFixed(1))],['Over 30 days',pct(slow/n)]]);
+el('bars').innerHTML=by.map(([a,b],i)=>a?bar(months[i],b/a):'').join('');
+el('bands').innerHTML=[[0,2,'0–1'],[2,8,'2–7'],[8,31,'8–30'],[31,91,'31–90'],[91,1200,'91+']].map(([a,b,l])=>bar(l+' days',dist.slice(a,b).reduce((x,y)=>x+y,0)/n)).join('');
+el('insight').textContent='It took over 30 days to close '+num(slow)+' of '+num(n)+' requests. The share that took over 90 days was '+pct(dist.slice(91).reduce((x,y)=>x+y,0)/n)+'.'}
+for(const i of ['year','season','dup'])el(i).onchange=draw;
+el('reset').onclick=()=>{for(const i of ['year','season','dup'])el(i).selectedIndex=0;draw()};draw();
+function flow(){let idx=+el('flowdate').value,F=D.flow,x=i=>65+i*24,y=n=>310-n/115;
+let g='<svg viewBox="0 0 965 357" aria-label="Request volume and open backlog from 2013 to 2015" role="img">';
+for(let n=0;n<=30000;n+=10000)g+='<path stroke="#d9e0e8" d="M65 '+y(n)+'H910"/><text x="0" y="'+(y(n)+5)+'">'+num(n)+'</text>';
+for(let j=0;j<36;j+=6)g+='<text x="'+(x(j)-10)+'" y="341">'+F[j][0]+'</text>';
+g+='<path stroke="#748796" stroke-dasharray="4" d="M'+x(idx)+' 10V310"/>';
+['#155880','#00836a','#ae461c'].forEach((col,j)=>{g+='<polyline fill="none" stroke="'+col+'" stroke-width="3.4" points="'+F.map((r,i)=>x(i)+','+y(r[j+1])).join(' ')+'"/><circle fill="'+col+'" r="6" cx="'+x(idx)+'" cy="'+y(F[idx][j+1])+'"/>'});
+el('plot').innerHTML=g+'</svg>';const [date,a,b,c]=F[idx];el('facts').innerHTML=kpis([['Month',date],['Received',num(a)],['Closed',num(b)],['Backlog',num(c)]])}
+el('flowdate').oninput=flow;flow();
+function calc(){const r=D.thr[+el('slider').value];el('cut').textContent=fixed(r.cut,5);
+el('results').innerHTML=kpis([['For review',num(r.TP+r.FP)],['True positives',num(r.TP)],['False alarms',num(r.FP)],['Missed delays',num(r.FN)]])+'<div class="tip">Recall is '+pct(r.recall)+'. Precision is '+pct(r.precision)+'. F1 is '+fixed(r.F1,3)+'. Staff would review '+pct(r.flagged)+' of all requests.</div>'}
+el('slider').max=D.thr.length-1;el('slider').oninput=calc;
+el('restore').onclick=()=>{el('slider').value=D.thr.findIndex(r=>Math.abs(r.cut-D.rules['Boosting'].cut)<1e-8);calc()};el('restore').click();
+el('methods').innerHTML='<table><tr><th>Method</th><th>ROC-AUC</th><th>AP</th><th>F1</th><th>Precision</th><th>Recall</th></tr>'+Object.entries(D.rules).map(([name,r])=>'<tr><td>'+name+'</td>'+['AUC','AP','F1','precision','recall'].map(k=>'<td>'+fixed(r[k],3)+'</td>').join('')+'</tr>').join('')+'</table>';
+el('capacity').textContent='If staff review up to 20% of the previous day’s requests, boosting identifies '+num(D.caps.found)+' delays in '+num(D.caps.reviewed)+' reviews. Random selection within each day would identify about '+num(Math.round(D.caps.expected_month))+'.';
+</script></html>
